@@ -21,16 +21,16 @@ type Config struct {
 
 func defaultConfig() Config {
 	return Config{
-		AuthURL:       "http://localhost:18080/oauth/authorize",
-		TokenURL:      "http://localhost:18080/oauth/token",
-		APIBaseURL:    "http://localhost:18081",
-		ClientID:      "agentctl-dev-client",
+		AuthURL:       "http://localhost:9100/authorize",
+		TokenURL:      "http://localhost:9100/token",
+		APIBaseURL:    "http://localhost:9200",
+		ClientID:      "agentctl",
 		RedirectHost:  "127.0.0.1",
-		RedirectPort:  38080,
+		RedirectPort:  54545,
 		RedirectPath:  "/callback",
-		Scopes:        "agent:read agent:write",
+		Scopes:        "messages:read messages:write stream:read",
 		ServiceName:   "agentctl",
-		TokenFileName: "token.json",
+		TokenFileName: "credentials.json",
 	}
 }
 

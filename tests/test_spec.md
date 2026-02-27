@@ -1,5 +1,12 @@
 # 簡易テスト仕様
 
-- 単体テスト: PKCE 計算、config default、send/recv クライアント
-- 結合テスト(手動): docker compose 起動後に auth login -> send -> recv
-- 受け入れ観点: CLI の auth/status/logout および recv --follow の JSONL 出力
+- 単体テスト
+  - PKCE 生成
+  - Config default
+  - comm クライアントの Bearer 付与
+- 手動結合テスト
+  - `auth login --callback-port 54545`
+  - `send --idempotency-key` と重複抑止
+  - `recv --follow --format jsonl`
+- 受け入れ観点
+  - `doctor` の依存/health/callback bind 診断

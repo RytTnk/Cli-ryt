@@ -10,4 +10,7 @@ func TestDefaultConfig(t *testing.T) {
 	if cfg.AuthURL == "" || cfg.TokenURL == "" || cfg.APIBaseURL == "" {
 		t.Fatal("expected default urls")
 	}
+	if cfg.RedirectPort != 54545 {
+		t.Fatalf("unexpected default callback port: %d", cfg.RedirectPort)
+	}
 }

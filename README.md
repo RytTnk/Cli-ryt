@@ -1,29 +1,44 @@
-# agentctl
+# Agent Transport CLI（agentctl）ローカル検証（v0.1）
 
-Go 製の AI エージェント向け CLI サンプル実装です。OAuth ログイン (PKCE + localhost callback)、トークン保存、send/recv、Docker ローカル検証を含みます。
+## 1) 起動
+```bash
+docker compose up -d
+```
 
-## セットアップ
+## 2) ビルド
 ```bash
 go mod tidy
 go build -o bin/agentctl .
 ```
 
-## ローカルモック起動
+## 3) ログイン
 ```bash
-docker compose up -d
+./bin/agentctl auth login --callback-port 54545 \
+  --auth-url http://localhost:9100/authorize \
+  --token-url http://localhost:9100/token \
+  --api-base http://localhost:9200 \
+  --no-browser
 ```
 
-## 動作確認
+## 4) 送信
+```bash
+./bin/agentctl send --channel task \
+  --json '{"type":"request","payload":{"op":"ping"}}' \
+  --idempotency-key req-1
+```
+
+## 5) 受信
+```bash
+./bin/agentctl recv --channel task --format jsonl
+./bin/agentctl recv --channel task --follow --format jsonl
+```
+
+## 6) 診断
 ```bash
 ./bin/agentctl doctor
-./bin/agentctl auth login --open-browser=false
-./bin/agentctl auth status
-./bin/agentctl send --channel demo --message "hello"
-./bin/agentctl recv --channel demo
-./bin/agentctl recv --channel demo --follow --format jsonl
 ```
 
-## テスト
+## 7) テスト
 ```bash
 go test ./...
 ```

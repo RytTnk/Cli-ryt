@@ -1,14 +1,18 @@
-# 参考 CLI 調査メモ
-
-## Playwright CLI
-- install/test/codegen など導線が統合され導入障壁が低い
-- 本実装では `doctor` コマンドを導入し類似 UX を反映
-
-## Supabase CLI
-- Docker スタックを前提にローカル開発を標準化
-- 本実装では compose で mock-auth / mock-api を提供
+# 参考CLI 調査メモ（v0.1）
 
 ## Claude Code CLI
-- `auth login/status/logout` の直感的コマンド体系
-- ローカル設定/認証情報管理を分離
-- 本実装でも同等のサブコマンド骨格を採用
+- `auth login/status/logout` の体系
+- 設定階層や複数認証方式の入口
+
+## Playwright CLI
+- install/test/codegen 等の統合 UX
+- 本実装では `doctor` を導入して導入障壁を低減
+
+## Supabase CLI
+- Docker ローカルスタックを前提とした運用
+- 本実装では compose ベースの mock stack 検証を採用
+
+## 本実装への反映
+- サブコマンド体系: auth/send/recv/doctor/version
+- 診断: 依存・health・callback bind チェック
+- 将来拡張: config 層、stack up/down ラッパ
