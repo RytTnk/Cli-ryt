@@ -1,0 +1,35 @@
+package comm
+
+import (
+	"bytes"
+	"context"
+	"net/http"
+	"net/http/httptest"
+	"testing"
+
+	"github.com/example/agentctl/internal/config"
+)
+
+func TestSendAndRecv(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Method == http.MethodPost {
+			w.WriteHeader(http.StatusAccepted)
+			w.Write([]byte(`{"status":"ok"}`))
+			return
+		}
+		w.Write([]byte(`[{"channel":"demo","message":"hello"}]`))
+	}))
+	defer srv.Close()
+
+	c := NewClient(config.Config{APIBaseURL: srv.URL})
+	if err := c.Send(context.Background(), "demo", "hello"); err != nil {
+		t.Fatal(err)
+	}
+	var b bytes.Buffer
+	if err := c.Recv(context.Background(), "demo", false, &b); err != nil {
+		t.Fatal(err)
+	}
+	if b.Len() == 0 {
+		t.Fatal("no data")
+	}
+}

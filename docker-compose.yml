@@ -1,0 +1,18 @@
+services:
+  mock-auth:
+    image: golang:1.22
+    working_dir: /app
+    volumes:
+      - ./:/app
+    command: ["go", "run", "./mocks/authserver"]
+    ports:
+      - "18080:18080"
+
+  mock-api:
+    image: golang:1.22
+    working_dir: /app
+    volumes:
+      - ./:/app
+    command: ["go", "run", "./mocks/apiserver"]
+    ports:
+      - "18081:18081"
