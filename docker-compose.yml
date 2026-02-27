@@ -1,0 +1,28 @@
+services:
+  mock-auth:
+    image: golang:1.22
+    working_dir: /app
+    volumes:
+      - ./:/app
+    command: ["go", "run", "./mocks/authserver"]
+    ports:
+      - "9100:9100"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:9100/health"]
+      interval: 5s
+      timeout: 2s
+      retries: 20
+
+  mock-api:
+    image: golang:1.22
+    working_dir: /app
+    volumes:
+      - ./:/app
+    command: ["go", "run", "./mocks/apiserver"]
+    ports:
+      - "9200:9200"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:9200/health"]
+      interval: 5s
+      timeout: 2s
+      retries: 20
