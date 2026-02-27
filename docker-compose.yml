@@ -1,0 +1,32 @@
+services:
+  mock-auth:
+    build:
+      context: ./mock-auth
+      dockerfile: Dockerfile
+    ports:
+      - "9100:9100"
+    environment:
+      - PORT=9100
+      - ISSUER=http://localhost:9100
+      - BASE_URL=http://localhost:9100
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:9100/health"]
+      interval: 5s
+      timeout: 2s
+      retries: 20
+
+  mock-api:
+    build:
+      context: ./mock-api
+      dockerfile: Dockerfile
+    ports:
+      - "9200:9200"
+    environment:
+      - PORT=9200
+      - AUTH_ISSUER=http://mock-auth:9100
+      - EXPECTED_AUDIENCE=agentctl
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:9200/health"]
+      interval: 5s
+      timeout: 2s
+      retries: 20
