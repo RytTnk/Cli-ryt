@@ -1,0 +1,19 @@
+# Binary (root only)
+/agentctl
+
+# Go
+vendor/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# agentctl local data
+.agentctl/
+credentials.json
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
